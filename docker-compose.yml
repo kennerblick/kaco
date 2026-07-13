@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+  kaco-adapter:
+    build: .
+    container_name: kaco-adapter
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - INVERTER_HOST=192.168.1.100
+      - INVERTER_PORT=502
+      - POLL_INTERVAL=15
+      - MQTT_ENABLED=false
+      - MQTT_BROKER=broker
+      - MQTT_PORT=1883
+      - MQTT_TOPIC_PREFIX=kaco
+      - DATA_RETENTION_DAYS=14
+    volumes:
+      - ./data:/app/data
+      - ./homeassistant:/app/homeassistant
+
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    container_name: kaco-mqtt
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto:/mosquitto/config

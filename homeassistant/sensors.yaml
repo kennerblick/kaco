@@ -1,0 +1,36 @@
+sensor:
+  - platform: mqtt
+    name: "KACO Active Power"
+    state_topic: "kaco/active_power"
+    unit_of_measurement: "W"
+    unique_id: "kaco_active_power"
+
+  - platform: mqtt
+    name: "KACO Energy Today"
+    state_topic: "kaco/energy_today"
+    unit_of_measurement: "kWh"
+    unique_id: "kaco_energy_today"
+
+  - platform: mqtt
+    name: "KACO Total Energy"
+    state_topic: "kaco/energy_total"
+    unit_of_measurement: "kWh"
+    unique_id: "kaco_energy_total"
+
+  - platform: mqtt
+    name: "KACO Inverter Temperature"
+    state_topic: "kaco/temperature"
+    unit_of_measurement: "°C"
+    unique_id: "kaco_temperature"
+
+  - platform: mqtt
+    name: "KACO DC Voltage"
+    state_topic: "kaco/dc_voltage"
+    unit_of_measurement: "V"
+    unique_id: "kaco_dc_voltage"
+
+  - platform: mqtt
+    name: "KACO AC Voltage"
+    state_topic: "kaco/ac_voltage"
+    unit_of_measurement: "V"
+    unique_id: "kaco_ac_voltage"
